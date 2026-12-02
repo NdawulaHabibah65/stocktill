@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Chrome fires beforeinstallprompt only once. Capture it before the app
+      // bundle loads so the Install button can actually trigger the prompt.
+      window.__stocktillDeferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        window.__stocktillDeferredInstallPrompt = event;
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__stocktillDeferredInstallPrompt = null;
+        try {
+          localStorage.setItem('stocktill.install-prompt.installed', '1');
+        } catch (error) {
+          // Storage may be unavailable; the app still works.
+        }
+      });
+    </script>
+    <meta name="theme-color" content="#12302b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="StockTill" />
+    <meta name="description" content="StockTill - Point of Sale and inventory management for retail shops." />
+    <title>StockTill</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
